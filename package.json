@@ -5,6 +5,7 @@
   "private": true,
   "description": "SkyVox - control your desktop by voice or text. Skydive for people without a ChatGPT account: 19 Chinese AI providers, subscription sign-in, lowest thinking effort, local models, and every ability of Opensky (MIT fork).",
   "author": "Saad Kamal and Opensky contributors; SkyVox fork contributors",
+  "copyright": "Copyright (c) 2026 Saad Kamal and Opensky contributors; SkyVox fork contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
@@ -218,17 +219,20 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/crx1314/skyvox.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/crx1314/skyvox#readme",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/crx1314/skyvox/issues"
   },
   "engines": {
     "node": ">=22.13.0"
   },
   "overrides": {
     "@electron/asar": "$@electron/asar",
+    "builder-util": {
+      "cross-spawn": "7.0.6"
+    },
     "tar": "8.2.2",
     "minimatch@>=7": "11.0.25",
     "semver@7": "7.8.6",
