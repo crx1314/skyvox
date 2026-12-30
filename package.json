@@ -3,7 +3,7 @@
   "productName": "SkyVox",
   "version": "1.0.0",
   "private": true,
-  "description": "SkyVox — control your desktop by voice or text. Skydive for people without a ChatGPT account: 19 Chinese AI providers, subscription sign-in, lowest thinking effort, local models, and every ability of Opensky (MIT fork).",
+  "description": "SkyVox - control your desktop by voice or text. Skydive for people without a ChatGPT account: 19 Chinese AI providers, subscription sign-in, lowest thinking effort, local models, and every ability of Opensky (MIT fork).",
   "author": "Saad Kamal and Opensky contributors; SkyVox fork contributors",
   "main": "app/main.js",
   "scripts": {
