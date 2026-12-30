@@ -33,6 +33,11 @@ contextBridge.exposeInMainWorld("sky", {
         "getKey",
         "startAtLogin",
         "setup",
+        "openLink",
+        "cnVendors",
+        "cnLoginStart",
+        "cnLoginPoll",
+        "cnLoginCancel",
       ].includes(name)
     )
       return ipc.invoke(name, ...args);

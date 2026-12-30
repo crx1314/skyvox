@@ -663,3 +663,30 @@ h1 {
   min-height: 42px;
   padding: 8px 22px;
 }
+
+/* SkyVox: vendor presets and subscription sign-in */
+.chips.cnv {
+  margin: 2px 0 14px;
+}
+.chips.cnv button[aria-pressed="true"],
+.chips.cnv button[aria-pressed="true"]:hover {
+  background: var(--color-primary);
+  color: var(--color-on-light);
+}
+.from.oauth {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.from.oauth .code {
+  font-size: var(--size-title);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  line-height: 1.5;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.from.oauth .btn {
+  margin: 6px 0 4px;
+}

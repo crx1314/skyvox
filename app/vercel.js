@@ -1,4 +1,5 @@
 const ChatCompletions = require("./chat-completions");
+const cnThinking = require("./cn-thinking");
 const { complete } = require("./complete");
 const { refusal } = require("./chat-stream");
 const { ready, transcribe } = require("./local-services");
@@ -69,6 +70,16 @@ class CustomGateway extends WhisperGateway {
     super(key, options, request);
     const root = normalizeBaseUrl(options.baseUrl);
     this.endpoint = root + chatCompletionsPath(root);
+    this.baseUrl = options.baseUrl;
+    // SkyVox: lowest thinking by default; Settings can raise it.
+    this.reasoningEffort = options.reasoningEffort || cnThinking.defaultEffort;
+  }
+  options() {
+    return cnThinking.thinkingBody(
+      this.baseUrl,
+      this.model,
+      this.reasoningEffort,
+    );
   }
 }
 

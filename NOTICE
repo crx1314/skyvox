@@ -1,0 +1,22 @@
+SkyVox
+Copyright (c) 2026 SkyVox fork contributors
+
+This project is a renamed fork of Opensky
+(https://github.com/saadkamal/opensky), Copyright (c) 2026 Saad Kamal and
+Opensky contributors, licensed under the MIT License (see LICENSE).
+
+Upstream foundation and third-party components:
+- Opensky 0.9.21 (MIT) — direct fork base; all original desktop-control capabilities.
+- Electron, electron-builder, electron-updater (MIT) — desktop app framework and packaging.
+- Tesseract.js / tesseract-wasm, @tesseract.js-data/eng (Apache-2.0 / MIT) — local OCR.
+- whisper.cpp (MIT) — local speech-to-text runtime; Whisper model weights under their own license.
+- llama.cpp (MIT) — local inference runtime for Qwen3-VL 2B (Apache-2.0 model).
+- koffi (MIT), ws (MIT), marked (MIT) — native FFI bridge, WebSocket, markdown rendering.
+
+OpenAI Skydive (https://openai.com/index/meet-skydive/) inspired the project concept only;
+no OpenAI code or assets are used. SkyVox is not affiliated with OpenAI.
+
+AI models and hosted API services (Zhipu GLM, DeepSeek, Kimi, Qwen, Doubao, MiniMax,
+and other Chinese providers; OpenAI, Google Gemini, Anthropic/OpenRouter, Vercel,
+TrustedRouter and others) are the property of their respective vendors and are subject
+to their own terms. SkyVox bundles no model weights and no API keys.

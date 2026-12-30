@@ -15,6 +15,8 @@ const options = {
   automaticUpdates: flag,
   reviewMode: (value) => ["matters", "all", "never"].includes(value),
   speed: (value) => ["", "priority", "ultrafast"].includes(value),
+  // SkyVox: off | low | high | max for the custom gateway's model.
+  reasoningEffort: (value) => ["off", "low", "high", "max"].includes(value),
   pointerMode: (value) => value === pointerMode(value),
   language: (value) =>
     typeof value === "string" && languageCode(value) === value,

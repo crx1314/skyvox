@@ -224,9 +224,9 @@ class Guard {
     pressed = () => false,
     // How late a picture of the screen can be, in milliseconds.
     lag = 0,
-    // Which part of the screen Opensky's own bar covered until a moment ago.
+    // Which part of the screen SkyVox's own bar covered until a moment ago.
     barWas = () => null,
-    // Where the pointer was when Opensky last looked, if the person shares it.
+    // Where the pointer was when SkyVox last looked, if the person shares it.
     mouse = () => null,
   }) {
     Object.assign(this, {
@@ -295,7 +295,7 @@ class Guard {
     this.skipped = this.unplaced = this.answered = this.unfinished = false;
     this.looks = this.unclear = 0;
     this.unmeasured = false;
-    // Where Opensky's own click put the cursor, while nothing can have moved it.
+    // Where SkyVox's own click put the cursor, while nothing can have moved it.
     this.placed = null;
     // The text or key that still has to get through before that counts again.
     this.held = null;
@@ -308,7 +308,7 @@ class Guard {
   get signal() {
     return this.controller.signal;
   }
-  // Remember what Opensky typed and in which window, so “Send” can show the
+  // Remember what SkyVox typed and in which window, so “Send” can show the
   // exact words. A window that can't be identified leaves them out. So does
   // typing twice, because the last words may be only part of the message.
   wrote(text) {
@@ -759,7 +759,7 @@ class Guard {
       mutates(step)
     )
       throw Error("Paused · Waiting for a new screen.");
-    // The person clicked after Opensky's last input, and nobody has looked at
+    // The person clicked after SkyVox's last input, and nobody has looked at
     // where the keys would go now.
     if (this.strayed && keys(step))
       throw Error("Paused · Waiting for a new screen.");
@@ -929,7 +929,7 @@ class Guard {
         area = keyArea(seen, at, touched);
         if (area === false) stale();
         // They can go on to another box that looks the same. If the app doesn't
-        // name it, X11 can still tell that they pressed something after Opensky.
+        // name it, X11 can still tell that they pressed something after SkyVox.
         const { placed } = this;
         const unnamed = !(seen.field && at?.field);
         if (placed && !allowed && unnamed && (await this.pressed(placed.at)))
@@ -1130,7 +1130,7 @@ class Guard {
         stale();
     };
   }
-  // Opensky's own bar hides before each step, but it can still be in the pictures
+  // SkyVox's own bar hides before each step, but it can still be in the pictures
   // for a moment, on a busy Mac for a quarter of a second. Whether that can be why
   // this place looks different.
   underBar(step, area) {
@@ -1168,7 +1168,7 @@ class Guard {
     if (!keys(step)) compare = this.movement(step, null, place.box);
     else if (area?.field) compare = this.movement(step, area, area);
     else {
-      // A whole window says too little about where the keys go. If Opensky just
+      // A whole window says too little about where the keys go. If SkyVox just
       // clicked in it, they go there, as long as nobody did anything since.
       const at = this.placed;
       if (!area || !at || !contains(area, at)) return false;
@@ -1305,7 +1305,7 @@ class Guard {
   }
   // Whether the person is still where they were when that picture was taken, as
   // far as the system says. They may click elsewhere in the same window while
-  // Opensky clicks, but text could follow them into another chat.
+  // SkyVox clicks, but text could follow them into another chat.
   async stayed(step, seen, { hands, app }) {
     // An app that is busy can fail to name its window for that picture.
     if (!seen)
@@ -1334,7 +1334,7 @@ class Guard {
         throw Error("Paused · You took control");
     };
   }
-  // Opensky just brought the window at this place forward. That can uncover more
+  // SkyVox just brought the window at this place forward. That can uncover more
   // of it, so an ordinary click compares only what's right at the pointer. If
   // that changed as well, the AI can look again: this window is in use now.
   async cameForward(before, step) {
@@ -1419,7 +1419,7 @@ class Guard {
     }
     if (before.verify) await before.verify();
   }
-  // A button can light up under the pointer that Opensky itself put there. The
+  // A button can light up under the pointer that SkyVox itself put there. The
   // spot looked the same right before, so its new look is what a click there
   // compares with. Everywhere else the earlier picture still counts.
   async hover(step, { hover } = {}) {
@@ -1449,7 +1449,7 @@ class Guard {
   // `handed` means the app itself was asked to press the button. That's as good
   // for the last step, but what follows needs to see a result.
   // `more` is the step that comes next, if there is one.
-  // `hand` tells how often the person had clicked and pressed a key when Opensky
+  // `hand` tells how often the person had clicked and pressed a key when SkyVox
   // sent its input, how many of each that input added, whether keys follow,
   // which window was in front, if the system says so right away, and whether the
   // app was there.
@@ -1878,7 +1878,7 @@ class Guard {
     if (this.unverified && scrolling)
       return (
         (this.unmeasured
-          ? "The content there changed, but Opensky could not verify how far it scrolled. Look where it is now before you decide whether to scroll again."
+          ? "The content there changed, but SkyVox could not verify how far it scrolled. Look where it is now before you decide whether to scroll again."
           : "Could not verify scrolling in the requested direction. Check the pane or its boundary. Do not repeat this input.") +
         (more ? " Remaining actions were skipped." : "")
       );

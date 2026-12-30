@@ -194,10 +194,10 @@ const screens = {
       copy(
         tr("Your computer, by voice"),
         tr(
-          "Say what you want, or type it. Opensky sees your screen and does the clicking.",
+          "Say what you want, or type it. SkyVox sees your screen and does the clicking.",
         ),
       ),
-      foot(primary(tr("Set up Opensky"), after)),
+      foot(primary(tr("Set up SkyVox"), after)),
     );
     demo(text, canvas, mark, stop);
   },
@@ -210,7 +210,7 @@ const screens = {
         copy(
           tr("Voice needs one more step"),
           tr(
-            "This copy of Opensky came without speech. You can add it with a short guide, or type for now.",
+            "This copy of SkyVox came without speech. You can add it with a short guide, or type for now.",
           ),
         ),
         foot(
@@ -261,12 +261,12 @@ const screens = {
               tr("The microphone is off"),
               tr(
                 mac()
-                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it."
-                  : "Windows keeps the switch in Settings. Opensky takes you straight to it.",
+                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. SkyVox takes you straight to it."
+                  : "Windows keeps the switch in Settings. SkyVox takes you straight to it.",
               ),
             )
           : copy(
-              tr("Let Opensky hear you"),
+              tr("Let SkyVox hear you"),
               tr(
                 mac()
                   ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
@@ -379,8 +379,10 @@ const screens = {
         way(
           "",
           "server",
-          tr("Connect your own server"),
-          tr("On your network or online, if it’s OpenAI compatible."),
+          tr("Chinese models or your own server"),
+          tr(
+            "GLM, Qwen, Kimi, DeepSeek, Doubao and more. API key or subscription sign-in.",
+          ),
           "server",
         ),
       ),
@@ -429,7 +431,7 @@ const screens = {
     show(
       copy(
         tr("Connecting ChatGPT"),
-        tr("Opensky handles each of these for you."),
+        tr("SkyVox handles each of these for you."),
         true,
       ),
       h(".card.in.d2", null, add, progress, sign, pick),
@@ -468,8 +470,8 @@ const screens = {
       view.querySelector("h1").textContent = tr("ChatGPT is ready");
       $("sub").textContent = tr(
         best.id === chosen
-          ? "Opensky keeps {model}. You can change it in Settings."
-          : "Opensky picked {model}. You can change it in Settings.",
+          ? "SkyVox keeps {model}. You can change it in Settings."
+          : "SkyVox picked {model}. You can change it in Settings.",
         { model: modelName(best.id) },
       );
       next.onclick = async () => {
@@ -594,7 +596,7 @@ const screens = {
         if (stopped)
           $("sub").textContent = tr(
             refused
-              ? "Opensky couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network."
+              ? "SkyVox couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network."
               : "The download stopped. What’s here is kept. Check your internet connection, then carry on.",
           );
         next.textContent = tr(
@@ -602,7 +604,7 @@ const screens = {
         );
         if (!state.supported) {
           $("sub").textContent = tr(
-            "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.",
+            "This needs the SkyVox app for macOS or Windows. Connect Ollama or another server instead.",
           );
           next.textContent = tr("Choose another way");
           next.onclick = () => go("ai");
@@ -746,7 +748,7 @@ const screens = {
               )
             : service
               ? tr(
-                  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.",
+                  "Encrypted on {computer}. Only ever sent to {service}, never to SkyVox.",
                   { computer: here(), service: service.name },
                 )
               : tr(
@@ -794,7 +796,7 @@ const screens = {
           ".from",
           null,
           known.unknown
-            ? tr("Opensky doesn’t recognize this key. It works with keys from")
+            ? tr("SkyVox doesn’t recognize this key. It works with keys from")
             : tr("Works with keys from these. Choose one to get a key."),
           h(
             ".chips",
@@ -821,7 +823,7 @@ const screens = {
       copy(
         tr("Paste your API key"),
         tr(
-          "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.",
+          "SkyVox works out who it’s from and suggests a model. You’ll find more in Settings.",
         ),
         true,
       ),
@@ -832,6 +834,12 @@ const screens = {
   },
   server() {
     const mine = token;
+    // SkyVox: vendor presets and subscription sign-in.
+    const chips = h(".chips.cnv", { "aria-label": tr("Chinese AI providers") });
+    const oauth = h(".from.oauth", { hidden: true });
+    let vendor = null;
+    let login = null;
+    let pollTimer = 0;
     const address = h("input.field", {
       "aria-label": tr("Server address"),
       placeholder: "http://192.168.1.20:11434/v1",
@@ -866,6 +874,128 @@ const screens = {
       next.textContent = tr(testing ? "Connect" : "Continue");
       next.onclick = testing ? connect : save;
     };
+    function stopLogin() {
+      clearTimeout(pollTimer);
+      pollTimer = 0;
+      if (login) sky.invoke("cnLoginCancel").catch(() => {});
+      login = null;
+    }
+    function pickVendor(picked) {
+      vendor = picked;
+      for (const chip of chips.children)
+        chip.setAttribute("aria-pressed", String(chip.vendor === picked));
+      stopLogin();
+      if (!picked) {
+        oauth.hidden = true;
+        oauth.replaceChildren();
+        return;
+      }
+      key.placeholder =
+        picked.kind === "oauth"
+          ? tr("Or paste an API key")
+          : tr("Key, only if your server needs one");
+      if (address.value.trim() !== picked.baseUrl) {
+        address.value = picked.baseUrl;
+        read();
+      }
+      oauth.hidden = picked.kind !== "oauth";
+      oauth.replaceChildren();
+      if (picked.kind === "oauth")
+        oauth.append(
+          h(
+            "p",
+            null,
+            tr("Sign in with the account you already use. No API key needed."),
+          ),
+          h(
+            "button.btn.sec.sm",
+            { onclick: () => beginLogin(picked) },
+            tr("Sign in"),
+          ),
+        );
+    }
+    async function beginLogin(picked) {
+      stopLogin();
+      oauth.replaceChildren(h("p.tip", null, tr("Opening the sign-in page…")));
+      try {
+        const session = await sky.invoke("cnLoginStart", picked.id);
+        if (mine !== token || vendor !== picked) return;
+        login = session;
+        tag.replaceChildren(h("i.st.go"), tr("Waiting for you"));
+        oauth.replaceChildren(
+          h("p", null, tr("Open the page and enter this code:")),
+          h("b.code", null, session.userCode),
+          h(
+            "button.link",
+            {
+              onclick: () =>
+                sky.invoke("openLink", session.verificationUriComplete),
+            },
+            tr("Open the sign-in page"),
+          ),
+        );
+        sky.invoke("openLink", session.verificationUriComplete).catch(() => {});
+        pollTimer = setTimeout(pollLogin, (session.interval || 5) * 1000);
+      } catch (error) {
+        if (mine !== token) return;
+        oauth.replaceChildren(h("p.tip.warn", null, tr(reason(error))));
+      }
+    }
+    async function pollLogin() {
+      if (!login) return;
+      if (mine !== token) {
+        stopLogin();
+        return;
+      }
+      const picked = vendor;
+      try {
+        const state = await sky.invoke("cnLoginPoll", login.id);
+        if (mine !== token || !login) return;
+        if (state.done) {
+          login = null;
+          address.value = state.baseUrl;
+          read();
+          oauth.replaceChildren(
+            h("p.tip.ok", null, tr("Signed in with your subscription.")),
+          );
+          connect({ address: state.baseUrl, token: state.accessToken });
+          return;
+        }
+        if (state.expired || state.denied) {
+          login = null;
+          tag.replaceChildren(h("i.st.no"), tr("Not connected"));
+          oauth.replaceChildren(
+            h(
+              "p.tip.warn",
+              null,
+              tr(
+                state.denied
+                  ? "Sign-in was cancelled."
+                  : "The code expired. Try again.",
+              ),
+            ),
+            h(
+              "button.btn.sec.sm",
+              { onclick: () => beginLogin(picked) },
+              tr("Try again"),
+            ),
+          );
+          return;
+        }
+        pollTimer = setTimeout(pollLogin, state.slow ? 10000 : 5000);
+      } catch (error) {
+        if (mine !== token || !login) return;
+        login = null;
+        oauth.replaceChildren(
+          h("p.tip.warn", null, tr(reason(error))),
+          h(
+            "button.btn.sec.sm",
+            { onclick: () => beginLogin(picked) },
+            tr("Try again"),
+          ),
+        );
+      }
+    }
     function forget() {
       attempt++;
       chosen = save = null;
@@ -902,10 +1032,12 @@ const screens = {
       const run = ++attempt;
       return () => mine === token && run === attempt;
     }
-    async function connect() {
-      const tested = address.value.trim();
-      const secret = key.value;
-      const name = named.value.trim();
+    async function connect(override) {
+      // SkyVox: a subscription sign-in hands over its own address and token.
+      const viaLogin = override?.token ? override : null;
+      const tested = viaLogin ? override.address : address.value.trim();
+      const secret = viaLogin ? override.token : key.value;
+      const name = viaLogin ? "" : named.value.trim();
       const current = begin(name ? tr("Testing") : tr("Connecting"));
       below.replaceChildren();
       save = null;
@@ -992,7 +1124,7 @@ const screens = {
             const saved = await sky.invoke("connect", {
               connection: "custom",
               model,
-              key: secret,
+              key: viaLogin ? "" : secret,
               address: root,
             });
             if (!valid()) return;
@@ -1064,16 +1196,41 @@ const screens = {
       h(
         ".card.in.d2",
         null,
+        chips,
         h(".keyw", null, address, tag),
         key,
         named,
         note,
+        oauth,
         below,
       ),
       foot(next),
     );
     if (prefs.customBaseUrl) address.value = prefs.customBaseUrl;
     read();
+    // SkyVox: fill the preset row once the main process answers.
+    sky
+      .invoke("cnVendors")
+      .then((list) => {
+        if (mine !== token) return;
+        const shown = prefs.customBaseUrl
+          ? list.find((v) => v.baseUrl === prefs.customBaseUrl)
+          : null;
+        for (const item of list) {
+          const chip = h(
+            "button",
+            {
+              "aria-pressed": "false",
+              onclick: () => pickVendor(item),
+            },
+            item.name,
+          );
+          chip.vendor = item;
+          chips.append(chip);
+        }
+        if (shown) pickVendor(shown);
+      })
+      .catch(() => {});
   },
   access() {
     const { input, screen } = prefs.permissions;
@@ -1099,7 +1256,7 @@ const screens = {
     const heading = all
       ? [
           "You’re in control",
-          "Say or press Stop at any time to end what Opensky is doing.",
+          "Say or press Stop at any time to end what SkyVox is doing.",
         ]
       : trouble === "later"
         ? [
@@ -1107,12 +1264,12 @@ const screens = {
             "You can turn it on now, or carry on and do it later.",
           ]
         : [
-            "Let Opensky help on screen",
+            "Let SkyVox help on screen",
             mac()
-              ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done."
+              ? "macOS asks you to allow two things. Drag SkyVox into each list and you’re done."
               : prefs.gnome
                 ? "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share."
-                : "Opensky checks one picture of your screen on this computer, then discards it.",
+                : "SkyVox checks one picture of your screen on this computer, then discards it.",
           ];
     show(
       copy(tr(heading[0]), tr(heading[1]), true),
@@ -1124,14 +1281,14 @@ const screens = {
           tr("Click and type"),
           tr("Only when you ask for something"),
           input,
-          tr("Off. Opensky can explain and point, but can’t click."),
+          tr("Off. SkyVox can explain and point, but can’t click."),
         ),
         row(
           "scr",
           tr("See your screen"),
           tr("To find the right button, and to check its work"),
           screen,
-          tr("Off. Opensky can’t find things on your screen."),
+          tr("Off. SkyVox can’t find things on your screen."),
         ),
       ),
       all
@@ -1249,7 +1406,7 @@ const screens = {
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
       copy(
-        tr("Opensky is ready"),
+        tr("SkyVox is ready"),
         keys.length
           ? tr(
               mac()
@@ -1265,7 +1422,7 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using Opensky"), () => sky.invoke("setup", "finish")),
+        primary(tr("Start using SkyVox"), () => sky.invoke("setup", "finish")),
       ),
     );
   },
@@ -1445,14 +1602,14 @@ const tasks = [
   {
     ask: "How do I make text bigger?",
     text: "Ask how, and it shows you where to click.",
-    done: ["There it is", "Click it yourself, or ask Opensky to do it."],
+    done: ["There it is", "Click it yourself, or ask SkyVox to do it."],
   },
   {
     ask: "Put my screenshots in a folder",
     text: "Before it moves, sends or buys anything, it checks with you.",
     done: [
       "That’s all it takes",
-      "Opensky always asks before a step like that.",
+      "SkyVox always asks before a step like that.",
     ],
   },
 ];

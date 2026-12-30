@@ -1,0 +1,6 @@
+{"model":"glm-5.3-flash","mode":"text","ok":true,"ms":1700,"note":"OK"}
+{"model":"glm-5.3-flash","mode":"image","ok":true,"ms":1173,"note":"HELLO 42"}
+{"model":"glm-5.3-flash","mode":"tool","ok":true,"ms":1949,"note":"tool call: desktop"}
+{"model":"glm-4.5","mode":"text","ok":true,"ms":1147,"note":"OK"}
+{"model":"glm-4.5","mode":"image","ok":false,"ms":98,"note":"{\"error\":{\"code\":\"1210\",\"message\":\"messages.content.type 参数非法，取值范围 ['text']\"}}"}
+{"model":"glm-4.5","mode":"tool","ok":true,"ms":1316,"note":"tool call: desktop"}

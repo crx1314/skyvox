@@ -120,9 +120,23 @@ async function checkKey(id, model, key, request = fetch) {
 const testPicture =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAIAAAAt/+nTAAAAO0lEQVR42u3PMQ0AAAgDMKRMCv5VIAUNHHxNaqA1yav0vCoBAQEBAQEBAQEBAQEBAQEBAQEBAQEBgasFzfqAiJsnL68AAAAASUVORK5CYII=";
 const likelySighted = (id) =>
-  /vl|vision|llava|gemma|pixtral|mini-?cpm|gpt-|claude|gemini|moondream|internvl|glm.*v|llama-?4|qwen3\.5|omni/i.test(
+  /vl|vision|llava|gemma|pixtral|mini-?cpm|gpt-|claude|gemini|moondream|internvl|glm.*v|llama-?4|qwen3\.5|omni|kimi-k|glm-5|glm-4\.\d|deepseek-v4|doubao-seed|qwen[34]|minimax-m|mimo-v\d|step-\d|hunyuan|spark|ernie-|xing\d/i.test(
     id,
   );
+// SkyVox: Chinese platforms often list older text-only models first and
+// their newest vision models later, so a plain name match is not enough to
+// pick the four candidates worth photographing. Rank the known seeing ones
+// first; the rest keep their order.
+const sightRank = (id) => {
+  if (/vl|vision|omni/i.test(id)) return 3;
+  if (
+    /glm-5\.3-flash|glm-5\.4|kimi-k3|kimi-for-coding|deepseek-v4\.1|doubao-seed-2|qwen3\.[789]|qwen4|minimax-m[3-9]|mimo-v2|step-[3-9].*flash|ernie-|xing4/i.test(
+      id,
+    )
+  )
+    return 2;
+  return likelySighted(id) ? 1 : 0;
+};
 const unlikely = (id) =>
   /embed|whisper|tts|rerank|moderation|dall-e|speech|guard/i.test(id);
 
@@ -294,7 +308,7 @@ async function inspectServer(address, key, request = fetch, name = "") {
     throw new Refused(
       "This server didn’t list any models. Load one, or type its name.",
     );
-  ids.sort((a, b) => Number(likelySighted(b)) - Number(likelySighted(a)));
+  ids.sort((a, b) => sightRank(b) - sightRank(a));
   // A completion can load gigabytes of weights and displace the running
   // model. Let people choose from the catalogue before asking for a picture.
   if (deferred)

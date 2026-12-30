@@ -1,16 +1,16 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
-  "version": "0.9.21",
+  "name": "skyvox",
+  "productName": "SkyVox",
+  "version": "1.0.0",
   "private": true,
-  "description": "Control your desktop by voice or text",
-  "author": "Saad Kamal and Opensky contributors",
+  "description": "SkyVox — control your desktop by voice or text. Skydive for people without a ChatGPT account: 19 Chinese AI providers, subscription sign-in, lowest thinking effort, local models, and every ability of Opensky (MIT fork).",
+  "author": "Saad Kamal and Opensky contributors; SkyVox fork contributors",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
     "cli": "node bin/opensky-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.opensky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Opensky Dev\"",
+    "pack": "npm run servers && electron-builder --dir --config.appId=app.skyvox.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"SkyVox Dev\"",
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "servers:arm64": "node scripts/whisper.js --arm64 && node scripts/llama.js --arm64",
@@ -21,13 +21,14 @@
     "bench:desktop:window": "node scripts/run-window.js desktop-bench-window",
     "bench:scroll": "node scripts/run-window.js check-scroll-pictures",
     "bench:voice": "node scripts/bench-voice.js",
+    "probe:cn": "node scripts/cn-probe.mjs",
     "smoke:browser": "node scripts/run-window.js browser-smoke",
     "smoke": "node scripts/start.js scripts/smoke.js",
     "check": "prettier --check app scripts test design/*.html design/*.json package.json && node --test",
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "npm run whisper && electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Opensky-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "npm run whisper && electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='SkyVox-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -44,7 +45,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "app.skyvox.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -89,7 +90,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "SkyVox listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -184,7 +185,7 @@
         }
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "SkyVox-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -196,7 +197,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "SkyVox-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {

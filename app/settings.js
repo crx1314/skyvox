@@ -233,10 +233,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Opensky in"),
+          tr("Show SkyVox in"),
           "",
           segments(
-            tr("Show Opensky in"),
+            tr("Show SkyVox in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -303,6 +303,24 @@ const pages = {
         browsable.includes(prefs.provider) ||
         ["custom", "ollama"].includes(prefs.provider)) &&
         section("models", tr("More models"), ""),
+      // SkyVox: GLM-5.3 and friends think deeply unless asked not to.
+      prefs.provider === "custom" &&
+        prefs.thinkingAvailable &&
+        row(
+          tr("Thinking effort"),
+          tr("Lower is faster"),
+          segments(
+            tr("Thinking effort"),
+            [
+              ["off", tr("Off")],
+              ["low", tr("Low")],
+              ["high", tr("High")],
+              ["max", tr("Max")],
+            ],
+            prefs.reasoningEffort,
+            attempt((value) => set("reasoningEffort", value)),
+          ),
+        ),
       chat &&
         row(
           tr("Speed"),
@@ -440,7 +458,7 @@ const pages = {
       section("language", tr("Language"), languageName(prefs.language)),
       prefs.voice &&
         toggles(
-          tr("Start listening when Opensky opens"),
+          tr("Start listening when SkyVox opens"),
           prefs.hears === "ai" &&
             !prefs.deaf &&
             (followsWindow()
@@ -458,7 +476,7 @@ const pages = {
       prefs.voice &&
         prefs.packagedVoice &&
         toggles(
-          tr("Start with “Hey Opensky”"),
+          tr("Start with “Hey SkyVox”"),
           prefs.wake
             ? tr("The microphone stays on. Only {computer} listens for it.", {
                 computer: here(),
@@ -540,7 +558,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("Opensky acts without checking with you."),
+            detail: tr("SkyVox acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -588,14 +606,14 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens SkyVox.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
       prefs.shortcutKeys.length
-        ? tip(tr("Opens and hides Opensky from any app."))
+        ? tip(tr("Opens and hides SkyVox from any app."))
         : tip(tr("Not set"), "warn"),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
@@ -610,7 +628,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How Opensky should work with you"),
+        tr("How SkyVox should work with you"),
       ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
@@ -739,7 +757,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Opensky " + prefs.version, prefs.updateProgress, ""),
+      row("SkyVox " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr(prefs.updatesItself ? "Update automatically" : "Check every day"),

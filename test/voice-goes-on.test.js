@@ -235,9 +235,9 @@ test("an AI that hears people directly gets no sound after a lost connection", a
   }
 });
 
-test("Opensky's settings open by voice, and the names there never reach an AI", async () => {
+test("SkyVox's settings open by voice, and the names there never reach an AI", async () => {
   const { say, seen, naming, listening, client } = await talk();
-  say("Opensky settings");
+  say("SkyVox settings");
   assert.deepEqual(seen("pages"), ["main"]);
   naming(true);
   for (const text of ["Voice.", "Book a table for two"]) {
