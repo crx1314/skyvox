@@ -90,6 +90,19 @@ const vendors = [
     models: ["doubao-seed-2-1-pro-260915", "doubao-seed-2-0-pro-260215"],
   },
   {
+    id: "doubao-plan",
+    name: "豆包订阅（Agent Plan）",
+    kind: "oauth",
+    baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3",
+    models: [
+      "ark-code-latest",
+      "minimax-m4",
+      "glm-5.4",
+      "deepseek-v4.1-flash",
+      "kimi-k3.1-pro",
+    ],
+  },
+  {
     id: "minimax",
     name: "MiniMax",
     kind: "key",
@@ -170,7 +183,10 @@ const vendors = [
   },
 ];
 
-// OAuth device-code endpoints, the same public clients the official CLIs use.
+// Subscription sign-in endpoints. Kimi Code and Qwen use the public OAuth
+// device-code flow their official CLIs use; Doubao's Agent Plan goes through
+// the official Ark CLI's browser login (see app/ark-cli-login.js) and these
+// fields document the Volcengine SSO client it is built on.
 // See README “Subscription sign-in” for where these come from.
 const signIns = {
   "kimi-code": {
@@ -187,6 +203,14 @@ const signIns = {
     scope: "openid profile email model.completion",
     pkce: true,
     baseUrl: "https://portal.qwen.ai/v1",
+  },
+  "doubao-plan": {
+    flow: "ark-cli",
+    authorizeUrl: "https://signin.volcengine.com/authorize/oauth/authorize",
+    tokenUrl: "https://signin.volcengine.com/authorize/oauth/token",
+    clientId: "trn:signin:::devtools/cross-device",
+    scope: "Console:All:All",
+    baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3",
   },
 };
 

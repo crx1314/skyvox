@@ -922,18 +922,38 @@ const screens = {
         if (mine !== token || vendor !== picked) return;
         login = session;
         tag.replaceChildren(h("i.st.go"), tr("Waiting for you"));
-        oauth.replaceChildren(
-          h("p", null, tr("Open the page and enter this code:")),
-          h("b.code", null, session.userCode),
-          h(
-            "button.link",
-            {
-              onclick: () =>
-                sky.invoke("openLink", session.verificationUriComplete),
-            },
-            tr("Open the sign-in page"),
-          ),
-        );
+        if (session.mode === "browser") {
+          oauth.replaceChildren(
+            h(
+              "p",
+              null,
+              tr(
+                "Finish signing in with your Doubao subscription in the browser, then come back here.",
+              ),
+            ),
+            h(
+              "button.link",
+              {
+                onclick: () =>
+                  sky.invoke("openLink", session.verificationUriComplete),
+              },
+              tr("Open the sign-in page"),
+            ),
+          );
+        } else {
+          oauth.replaceChildren(
+            h("p", null, tr("Open the page and enter this code:")),
+            h("b.code", null, session.userCode),
+            h(
+              "button.link",
+              {
+                onclick: () =>
+                  sky.invoke("openLink", session.verificationUriComplete),
+              },
+              tr("Open the sign-in page"),
+            ),
+          );
+        }
         sky.invoke("openLink", session.verificationUriComplete).catch(() => {});
         pollTimer = setTimeout(pollLogin, (session.interval || 5) * 1000);
       } catch (error) {

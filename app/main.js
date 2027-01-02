@@ -116,6 +116,7 @@ const { computerCheck, desktopCommand } = require("./diagnostics");
 const { setOption } = require("./options");
 const { checkKey, inspectServer, localServer } = require("./connections");
 const cnVendors = require("./cn-vendors");
+const arkCliLogin = require("./ark-cli-login");
 const cnThinking = require("./cn-thinking");
 const { trouble, unanswered, unsure } = require("./trouble");
 const { serviceName, isLive } = require("./ai");
@@ -1463,11 +1464,37 @@ function readSavedServerKey(address) {
 // —— SkyVox: Chinese vendor presets and subscription sign-in ——————
 const cnPending = new Map();
 let cnPendingId = 0;
+const arkLoginDir = () => path.join(app.getPath("userData"), "cn-login");
+function stopCnPending() {
+  for (const session of cnPending.values()) {
+    if (session?.mode === "ark-cli") session.stop?.();
+  }
+  cnPending.clear();
+}
 handle("cnVendors", () => cnVendors.publicVendors());
 handle("cnLoginStart", async (vendorId) => {
+  // Doubao's Agent Plan sign-in runs through the official Ark CLI: it opens a
+  // Volcengine SSO page in the real browser and listens for the localhost
+  // callback itself. sky.invoke("openLink") opens the URL we hand back.
+  if (vendorId === "doubao-plan") {
+    const dir = arkLoginDir();
+    const bin = await arkCliLogin.ensureArkCli({ dir });
+    const session = await arkCliLogin.startLogin({ bin, dir });
+    const id = ++cnPendingId;
+    stopCnPending();
+    cnPending.set(id, session);
+    return {
+      id,
+      mode: "browser",
+      verificationUri: session.verificationUri,
+      verificationUriComplete: session.verificationUriComplete,
+      interval: session.interval,
+      expiresAt: session.expiresAt,
+    };
+  }
   const session = await cnVendors.deviceLogin(vendorId);
   const id = ++cnPendingId;
-  cnPending.clear();
+  stopCnPending();
   cnPending.set(id, session);
   return {
     id,
@@ -1481,21 +1508,58 @@ handle("cnLoginStart", async (vendorId) => {
 handle("cnLoginPoll", async (id) => {
   const session = cnPending.get(id);
   if (!session) return { expired: true };
+  if (session.mode === "ark-cli") {
+    const state = arkCliLogin.pollLogin(session);
+    if (state.pending) return state;
+    if (!state.done) {
+      stopPendingSession(session);
+      if (state.failed) throw Error(state.message);
+      return state;
+    }
+    let account;
+    try {
+      account = await arkCliLogin.readAccount(session.bin, session.dir);
+    } catch (error) {
+      stopPendingSession(session);
+      throw error;
+    }
+    stopPendingSession(session);
+    const login = {
+      provider: "doubao-plan",
+      accessToken: account.apiKey,
+      refreshToken: "",
+      // Agent Plan keys do not rotate; the refresh loop ignores empty tokens.
+      expiresAt: Date.now() + 10 * 365 * 24 * 3600 * 1000,
+      baseUrl: account.baseUrl,
+    };
+    write({ ...config, cnLogin: cnVendors.seal(safeStorage, login) });
+    return {
+      done: true,
+      accessToken: login.accessToken,
+      baseUrl: login.baseUrl,
+    };
+  }
   if (Date.now() > session.expiresAt) {
-    cnPending.delete(id);
+    stopPendingSession(session);
     return { expired: true };
   }
   const state = await cnVendors.pollLogin(session.provider, session);
   if (!state.done) {
-    if (state.expired || state.denied) cnPending.delete(id);
+    if (state.expired || state.denied) stopPendingSession(session);
     return state;
   }
-  cnPending.delete(id);
+  stopPendingSession(session);
   const login = { provider: session.provider, ...state.tokens };
   write({ ...config, cnLogin: cnVendors.seal(safeStorage, login) });
   return { done: true, accessToken: login.accessToken, baseUrl: login.baseUrl };
 });
-handle("cnLoginCancel", () => cnPending.clear());
+handle("cnLoginCancel", () => stopCnPending());
+function stopPendingSession(session) {
+  if (session?.mode === "ark-cli") session.stop?.();
+  for (const [id, item] of cnPending) {
+    if (item === session) cnPending.delete(id);
+  }
+}
 let routerList;
 // Everything the current service offers, for people who want another model.
 handle("models", async () => {
@@ -4901,6 +4965,7 @@ else
     });
   });
 app.on("will-quit", () => {
+  stopCnPending();
   cleanup();
   globalShortcut.unregisterAll();
 });

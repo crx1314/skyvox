@@ -6,9 +6,9 @@
 
 # SkyVox
 
-**Say it, or type it — SkyVox does it on your computer.** SkyVox is an open-source AI desktop agent in the spirit of OpenAI Skydive: it sees your screen, clicks, scrolls, types and opens apps. This repository is a renamed, repackaged community fork of [Opensky](https://github.com/saadkamal/opensky) (MIT, v0.9.21): new name, **19 Chinese AI providers**, **subscription sign-in**, **lowest thinking effort by default** — and every upstream ability kept. **Skydive for people without a ChatGPT account:** bring any model you already use — one of 19 Chinese providers or a local model — and get the same see-screen, click-and-type experience.
+**Say it, or type it — SkyVox does it on your computer.** SkyVox is an open-source AI desktop agent in the spirit of OpenAI Skydive: it sees your screen, clicks, scrolls, types and opens apps. This repository is a renamed, repackaged community fork of [Opensky](https://github.com/saadkamal/opensky) (MIT, v0.9.21): new name, **20 Chinese AI providers**, **subscription sign-in** (Kimi Code, Qwen, and Doubao Agent Plan), **lowest thinking effort by default** — and every upstream ability kept. **Skydive for people without a ChatGPT account:** bring any model you already use — one of 20 Chinese providers or a local model — and get the same see-screen, click-and-type experience.
 
-**说一句话，或打一行字，SkyVox 直接在你电脑上动手。** SkyVox 是一个开源的 AI 桌面智能体（OpenAI Skydive 的开源替代）：看屏幕、点按钮、滚动、打字、开应用。本仓库是 [Opensky](https://github.com/saadkamal/opensky)（MIT，0.9.21）的改名重打包分支：换了新名字，加上 **19 家国产大模型预设**、**订阅账号登录**、**默认最低思考强度**，并保留上游全部能力。 **让没有 GPT 账号的人也可以用 Skydive**：用你手头已有的模型——19 家国产大模型或本地模型——照样看屏、点按钮、打字操控电脑。
+**说一句话，或打一行字，SkyVox 直接在你电脑上动手。** SkyVox 是一个开源的 AI 桌面智能体（OpenAI Skydive 的开源替代）：看屏幕、点按钮、滚动、打字、开应用。本仓库是 [Opensky](https://github.com/saadkamal/opensky)（MIT，0.9.21）的改名重打包分支：换了新名字，加上 **20 家国产大模型预设**、**订阅账号登录**（Kimi Code、通义千问 Qwen、豆包 Agent Plan）、**默认最低思考强度**，并保留上游全部能力。 **让没有 GPT 账号的人也可以用 Skydive**：用你手头已有的模型——20 家国产大模型或本地模型——照样看屏、点按钮、打字操控电脑。
 
 > **关于改名 / About the rename** — 新名字 **SkyVox**（读作 “sky-vox”）替代原 `Opensky` 显示名：窗口标题、安装包（`SkyVox-1.0.0-…`）、应用 ID（`app.skyvox.desktop`）、唤醒词（**“Hey SkyVox”**；旧口令 “Hey Opensky” 仍能唤醒）全部更新。底层标识（`OPENSKY_*` 环境变量、`opensky-controls.exe`、`opensky-cli`、`opensky://` 协议）保持不变，旧脚本和旧配置继续可用。
 
@@ -16,16 +16,16 @@
 
 SkyVox 不是从零写的，它站在这些开源项目的肩膀上 —— 下面明确标注本项目的「底架」：
 
-| 用途 | 项目 | 许可证 / 说明 |
-| --- | --- | --- |
-| **直接底架（上游 fork 来源）** | **[Opensky](https://github.com/saadkamal/opensky)** — Saad Kamal 与 Opensky 贡献者，v0.9.21 | **MIT**。SkyVox 的全部桌面操控能力（看屏幕、点击、打字、语音、多模型接入、74 种语言界面）都来自 Opensky；本仓库是在其源码之上**改名 + 增加国产模型适配**的分支，原始版权声明保留在 [LICENSE](LICENSE)。 |
-| 概念启发（未复用代码） | [OpenAI Skydive](https://openai.com/index/meet-skydive/) | 产品概念来源；SkyVox 与 OpenAI 无关联，未使用其任何代码或资源。 |
-| 桌面应用框架 | [Electron](https://www.electronjs.org/)、[electron-builder](https://www.electron.build/)、[electron-updater](https://github.com/electron-userland/electron-updater) | MIT。跨平台窗口、安装包与自动更新。 |
-| 本地屏幕文字识别（OCR） | [Tesseract.js](https://github.com/naptha/tesseract.js)（`tesseract-wasm` + `@tesseract.js-data/eng`） | Apache-2.0 / MIT。 |
-| 本地语音转文字 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp)（Whisper 模型） | MIT。默认离线语音识别，74 种语言。 |
-| 本地看屏模型运行时 | [llama.cpp](https://github.com/ggml-org/llama.cpp)（`llama-server` 运行 **Qwen3-VL 2B**） | MIT；Qwen3-VL 模型为 Apache-2.0。首次使用时下载约 1.9 GB。 |
-| 原生桥接 / 进程通信 | [koffi](https://github.com/Koromix/koffi)（FFI）、[ws](https://github.com/websockets/ws) | MIT。 |
-| 文档渲染 | [marked](https://github.com/markedjs/marked) | MIT。 |
+| 用途                           | 项目                                                                                                                                                                | 许可证 / 说明                                                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **直接底架（上游 fork 来源）** | **[Opensky](https://github.com/saadkamal/opensky)** — Saad Kamal 与 Opensky 贡献者，v0.9.21                                                                         | **MIT**。SkyVox 的全部桌面操控能力（看屏幕、点击、打字、语音、多模型接入、74 种语言界面）都来自 Opensky；本仓库是在其源码之上**改名 + 增加国产模型适配**的分支，原始版权声明保留在 [LICENSE](LICENSE)。 |
+| 概念启发（未复用代码）         | [OpenAI Skydive](https://openai.com/index/meet-skydive/)                                                                                                            | 产品概念来源；SkyVox 与 OpenAI 无关联，未使用其任何代码或资源。                                                                                                                                         |
+| 桌面应用框架                   | [Electron](https://www.electronjs.org/)、[electron-builder](https://www.electron.build/)、[electron-updater](https://github.com/electron-userland/electron-updater) | MIT。跨平台窗口、安装包与自动更新。                                                                                                                                                                     |
+| 本地屏幕文字识别（OCR）        | [Tesseract.js](https://github.com/naptha/tesseract.js)（`tesseract-wasm` + `@tesseract.js-data/eng`）                                                               | Apache-2.0 / MIT。                                                                                                                                                                                      |
+| 本地语音转文字                 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp)（Whisper 模型）                                                                                              | MIT。默认离线语音识别，74 种语言。                                                                                                                                                                      |
+| 本地看屏模型运行时             | [llama.cpp](https://github.com/ggml-org/llama.cpp)（`llama-server` 运行 **Qwen3-VL 2B**）                                                                           | MIT；Qwen3-VL 模型为 Apache-2.0。首次使用时下载约 1.9 GB。                                                                                                                                              |
+| 原生桥接 / 进程通信            | [koffi](https://github.com/Koromix/koffi)（FFI）、[ws](https://github.com/websockets/ws)                                                                            | MIT。                                                                                                                                                                                                   |
+| 文档渲染                       | [marked](https://github.com/markedjs/marked)                                                                                                                        | MIT。                                                                                                                                                                                                   |
 
 **English:** SkyVox is a renamed fork of **[Opensky](https://github.com/saadkamal/opensky)** (MIT, v0.9.21) — all original desktop-control capabilities come from Opensky, and its copyright notice is kept in [LICENSE](LICENSE). Other foundations: **Electron** / electron-builder / electron-updater (MIT), **Tesseract.js** (OCR), **whisper.cpp** (local speech), **llama.cpp** running **Qwen3-VL 2B** (local vision), **koffi**, **ws**, **marked**. [OpenAI Skydive](https://openai.com/index/meet-skydive/) inspired the concept only; no OpenAI code is used. AI models and hosted services (Zhipu GLM, DeepSeek, Kimi, Qwen, Doubao, MiniMax, GPT, Gemini, Claude, …) belong to their respective vendors under their own terms — SkyVox ships no model weights and no API keys.
 
@@ -37,95 +37,96 @@ Every model family SkyVox can drive — **国产（Chinese）+ 国外（global�
 
 `npm run probe:cn` 对每个模型发三项请求：**对话**、**看图（读屏用）**、**工具调用（操控电脑用）**。三项全过 = 完整体验。原始记录：[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)
 
-| 模型 | 厂商 / 接入 | 对话 | 看图读屏 | 工具调用 | 备注 |
-| --- | --- | --- | --- | --- | --- |
-| `glm-5.3-flash` | 智谱 Coding Plan | ✅ | ✅ | ✅ | **预设默认，推荐**；默认低思考下单步 1.7–2.2 s |
-| `glm-5.3-flashx` | 智谱 Coding Plan | ✅ | ✅ | ✅ | 该系列最快 |
-| `glm-5.3-flashx-legal` | 智谱 Coding Plan | ✅ | ✅ | ✅ | 最快：看图 1.3 s、工具 3.5 s |
-| `glm-5.4` | 智谱 Coding Plan | ✅ | ✅ | ✅ | 三项全过 |
-| `qwen3-vl-plus` | 通义千问 | ✅ | ✅ | ✅ | 三项全过，快 |
-| `qwen3.8-omni-flash` | 通义千问 | ✅ | ✅ | ✅ | 三项全过 |
-| `qwen3.7-plus` | 通义千问 / 阿里云 Coding Plan | ✅ | ✅ | ✅ | 三项全过 |
-| `qwen3.8-max` | 通义千问 | ✅ | ✅ | ✅ | 三项全过 |
-| `qwen3.6-plus` | 通义千问 / 阿里云 Coding Plan | ✅ | ✅ | ✅ | 三项全过；工具调用偏慢（35 s） |
-| `qwen4-max` | 通义千问 | ✅ | ✅ | ✅ | 三项全过 |
-| `kimi-k3.1-pro` | Kimi 开放平台 | ✅ | ✅ | ✅ | 三项全过；工具参数规范 |
-| `deepseek-v4.1-flash` | DeepSeek | ✅ | ✅ | 未测\* | 看图正确返回 `HELLO 42`；工具项额度用尽 |
-| `glm-5.3` | 智谱 Coding Plan | ✅ | ❌ 纯文本 | ✅ | 可打字操控，不能读屏 |
-| `glm-4.7` | 智谱 | ✅ | ❌ 纯文本 | ✅ | 同上 |
-| `glm-4.6` | 智谱 | ✅ | ❌ 纯文本 | ✅ | 同上 |
-| `glm-4.5-air` | 智谱 | ✅ | ❌ 纯文本 | ✅ | 同上 |
-| `glm-4.5` | 智谱 | ✅ | ❌ 纯文本 | ✅ | 同上 |
-| `qwen-plus` | 通义千问 | ✅ | ❌ 该端点无视觉 | ✅ | 同上 |
-| `glm-5.2` · `glm-5.1` · `glm-5` · `glm-5-turbo` | 智谱 Coding Plan | ✅ | 未测 | 未测 | 只测了对话 |
-| `deepseek-v4.1-flash-1214` | DeepSeek | ✅ | 未测 | 未测 | DeepSeek 最快回答 4.0 s |
+| 模型                                            | 厂商 / 接入                   | 对话 | 看图读屏        | 工具调用 | 备注                                           |
+| ----------------------------------------------- | ----------------------------- | ---- | --------------- | -------- | ---------------------------------------------- |
+| `glm-5.3-flash`                                 | 智谱 Coding Plan              | ✅   | ✅              | ✅       | **预设默认，推荐**；默认低思考下单步 1.7–2.2 s |
+| `glm-5.3-flashx`                                | 智谱 Coding Plan              | ✅   | ✅              | ✅       | 该系列最快                                     |
+| `glm-5.3-flashx-legal`                          | 智谱 Coding Plan              | ✅   | ✅              | ✅       | 最快：看图 1.3 s、工具 3.5 s                   |
+| `glm-5.4`                                       | 智谱 Coding Plan              | ✅   | ✅              | ✅       | 三项全过                                       |
+| `qwen3-vl-plus`                                 | 通义千问                      | ✅   | ✅              | ✅       | 三项全过，快                                   |
+| `qwen3.8-omni-flash`                            | 通义千问                      | ✅   | ✅              | ✅       | 三项全过                                       |
+| `qwen3.7-plus`                                  | 通义千问 / 阿里云 Coding Plan | ✅   | ✅              | ✅       | 三项全过                                       |
+| `qwen3.8-max`                                   | 通义千问                      | ✅   | ✅              | ✅       | 三项全过                                       |
+| `qwen3.6-plus`                                  | 通义千问 / 阿里云 Coding Plan | ✅   | ✅              | ✅       | 三项全过；工具调用偏慢（35 s）                 |
+| `qwen4-max`                                     | 通义千问                      | ✅   | ✅              | ✅       | 三项全过                                       |
+| `kimi-k3.1-pro`                                 | Kimi 开放平台                 | ✅   | ✅              | ✅       | 三项全过；工具参数规范                         |
+| `deepseek-v4.1-flash`                           | DeepSeek                      | ✅   | ✅              | 未测\*   | 看图正确返回 `HELLO 42`；工具项额度用尽        |
+| `glm-5.3`                                       | 智谱 Coding Plan              | ✅   | ❌ 纯文本       | ✅       | 可打字操控，不能读屏                           |
+| `glm-4.7`                                       | 智谱                          | ✅   | ❌ 纯文本       | ✅       | 同上                                           |
+| `glm-4.6`                                       | 智谱                          | ✅   | ❌ 纯文本       | ✅       | 同上                                           |
+| `glm-4.5-air`                                   | 智谱                          | ✅   | ❌ 纯文本       | ✅       | 同上                                           |
+| `glm-4.5`                                       | 智谱                          | ✅   | ❌ 纯文本       | ✅       | 同上                                           |
+| `qwen-plus`                                     | 通义千问                      | ✅   | ❌ 该端点无视觉 | ✅       | 同上                                           |
+| `glm-5.2` · `glm-5.1` · `glm-5` · `glm-5-turbo` | 智谱 Coding Plan              | ✅   | 未测            | 未测     | 只测了对话                                     |
+| `deepseek-v4.1-flash-1214`                      | DeepSeek                      | ✅   | 未测            | 未测     | DeepSeek 最快回答 4.0 s                        |
 
 \* 经中转实测：对话 8.1 s、看图 9.9 s 通过，工具项在额度用尽前未测。另 `kimi-k3`、`deepseek-v4-flash-0731`、天翼 `Xing4.1-preview` 因 403 / 额度被挡，不是能力结论。
 
-### 2) 国产厂商预设：19 家，一键填入（不限于上表模型）
+### 2) 国产厂商预设：20 家，一键填入（不限于上表模型）
 
-| 预设 | 接入地址 | 登录方式 |
-| --- | --- | --- |
-| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | API Key |
-| 智谱 Coding Plan | `https://open.bigmodel.cn/api/coding/paas/v4` | API Key（套餐） |
-| DeepSeek 深度求索 | `https://api.deepseek.com/v1` | API Key |
-| Kimi 开放平台 | `https://api.moonshot.cn/v1` | API Key |
-| Kimi Code 会员订阅 | `https://api.kimi.com/coding/v1` | **会员账号 OAuth 设备码登录** |
-| 通义千问 阿里云百炼 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | API Key |
-| 阿里云 Coding Plan | `https://coding.dashscope.aliyuncs.com/v1` | API Key（套餐） |
-| 通义千问 Qwen 订阅 | `https://portal.qwen.ai/v1` | **订阅账号 OAuth 设备码登录** |
-| 豆包 · 火山方舟 | `https://ark.cn-beijing.volces.com/api/v3` | API Key |
-| MiniMax | `https://api.minimaxi.com/v1` | API Key |
-| 硅基流动 SiliconFlow | `https://api.siliconflow.cn/v1` | API Key |
-| 阶跃星辰 StepFun | `https://api.stepfun.com/v1` | API Key |
-| 腾讯混元 | `https://api.hunyuan.cloud.tencent.com/v1` | API Key |
-| 讯飞星火 | `https://spark-api-open.xf-yun.com/v1` | API Key |
-| 百川智能 | `https://api.baichuan-ai.com/v1` | API Key |
-| 魔搭 ModelScope | `https://api-inference.modelscope.cn/v1` | API Key |
-| 百度千帆 | `https://qianfan.baidubce.com/v2` | API Key |
-| 天翼星辰 TeleAI | `https://api-maas.teleai.com.cn/v1` | API Key |
-| Gitee AI 模力方舟 | `https://ai.gitee.com/api/v1` | API Key |
+| 预设                   | 接入地址                                            | 登录方式                                                                  |
+| ---------------------- | --------------------------------------------------- | ------------------------------------------------------------------------- |
+| 智谱 GLM               | `https://open.bigmodel.cn/api/paas/v4`              | API Key                                                                   |
+| 智谱 Coding Plan       | `https://open.bigmodel.cn/api/coding/paas/v4`       | API Key（套餐）                                                           |
+| DeepSeek 深度求索      | `https://api.deepseek.com/v1`                       | API Key                                                                   |
+| Kimi 开放平台          | `https://api.moonshot.cn/v1`                        | API Key                                                                   |
+| Kimi Code 会员订阅     | `https://api.kimi.com/coding/v1`                    | **会员账号 OAuth 设备码登录**                                             |
+| 通义千问 阿里云百炼    | `https://dashscope.aliyuncs.com/compatible-mode/v1` | API Key                                                                   |
+| 阿里云 Coding Plan     | `https://coding.dashscope.aliyuncs.com/v1`          | API Key（套餐）                                                           |
+| 通义千问 Qwen 订阅     | `https://portal.qwen.ai/v1`                         | **订阅账号 OAuth 设备码登录**                                             |
+| 豆包 · 火山方舟        | `https://ark.cn-beijing.volces.com/api/v3`          | API Key                                                                   |
+| 豆包订阅（Agent Plan） | `https://ark.cn-beijing.volces.com/api/plan/v3`     | **豆包订阅账号登录（火山 SSO 浏览器授权，自动读取 Agent Plan 专属 Key）** |
+| MiniMax                | `https://api.minimaxi.com/v1`                       | API Key                                                                   |
+| 硅基流动 SiliconFlow   | `https://api.siliconflow.cn/v1`                     | API Key                                                                   |
+| 阶跃星辰 StepFun       | `https://api.stepfun.com/v1`                        | API Key                                                                   |
+| 腾讯混元               | `https://api.hunyuan.cloud.tencent.com/v1`          | API Key                                                                   |
+| 讯飞星火               | `https://spark-api-open.xf-yun.com/v1`              | API Key                                                                   |
+| 百川智能               | `https://api.baichuan-ai.com/v1`                    | API Key                                                                   |
+| 魔搭 ModelScope        | `https://api-inference.modelscope.cn/v1`            | API Key                                                                   |
+| 百度千帆               | `https://qianfan.baidubce.com/v2`                   | API Key                                                                   |
+| 天翼星辰 TeleAI        | `https://api-maas.teleai.com.cn/v1`                 | API Key                                                                   |
+| Gitee AI 模力方舟      | `https://ai.gitee.com/api/v1`                       | API Key                                                                   |
 
 零一万物（服务已下线）未列入预设；其它国产模型只要是 OpenAI 兼容端点，选「自定义 / 你的服务器」填地址和 Key 一样能用。
 
 ### 3) 国外模型 / 海外服务
 
-| 服务 | 怎么连 | 内置可直接选的模型 |
-| --- | --- | --- |
-| **ChatGPT（OpenAI 账号）** | **ChatGPT 账号登录**（复用 Codex 登录，无需 API Key，用套餐额度） | GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra |
-| **OpenAI API** | API Key（`sk-…`） | `gpt-6.1-terra`、`gpt-6.2-sol`、`gpt-realtime-2.1`（实时语音） |
-| **Google Gemini** | API Key（`AIza…` / `AQ.…`） | `gemini-4-live`、`gemini-3.8-live`（实时看屏 + 语音）、`gemini-4-neon` |
-| **OpenRouter** | API Key（`sk-or-…`） | `openai/gpt-6.1-terra`、`anthropic/claude-haiku-5.5`、`google/gemini-4-neon`、`google/gemini-3.8-live`；可浏览整个 OpenRouter 目录（Claude、GPT、Gemini 等） |
-| **Vercel AI Gateway** | API Key（`vck_…`） | `openai/gpt-6.1-terra`、`anthropic/claude-haiku-5.5`、`google/gemini-4-neon` |
-| **TrustedRouter** | API Key（`sk-tr-v1-…`） | `anthropic/claude-haiku-5.5`（Anthropic Claude）；可浏览目录 |
-| **DeepSeek** | API Key | `deepseek-flash`（默认关思考） |
-| **任意 OpenAI 兼容服务器** | 填地址（+ Key） | Ollama（`qwen3-vl:2b-instruct`、`qwen3-vl:4b`、`qwen3-vl:8b`、`gemma3:4b` 等）、MonstarX Studio（`Qwen4 35B-A3B` 等）、LM Studio、vLLM、Azure OpenAI（填部署名）、各类中转 |
+| 服务                       | 怎么连                                                            | 内置可直接选的模型                                                                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ChatGPT（OpenAI 账号）** | **ChatGPT 账号登录**（复用 Codex 登录，无需 API Key，用套餐额度） | GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra                                                                                                                                  |
+| **OpenAI API**             | API Key（`sk-…`）                                                 | `gpt-6.1-terra`、`gpt-6.2-sol`、`gpt-realtime-2.1`（实时语音）                                                                                                             |
+| **Google Gemini**          | API Key（`AIza…` / `AQ.…`）                                       | `gemini-4-live`、`gemini-3.8-live`（实时看屏 + 语音）、`gemini-4-neon`                                                                                                     |
+| **OpenRouter**             | API Key（`sk-or-…`）                                              | `openai/gpt-6.1-terra`、`anthropic/claude-haiku-5.5`、`google/gemini-4-neon`、`google/gemini-3.8-live`；可浏览整个 OpenRouter 目录（Claude、GPT、Gemini 等）               |
+| **Vercel AI Gateway**      | API Key（`vck_…`）                                                | `openai/gpt-6.1-terra`、`anthropic/claude-haiku-5.5`、`google/gemini-4-neon`                                                                                               |
+| **TrustedRouter**          | API Key（`sk-tr-v1-…`）                                           | `anthropic/claude-haiku-5.5`（Anthropic Claude）；可浏览目录                                                                                                               |
+| **DeepSeek**               | API Key                                                           | `deepseek-flash`（默认关思考）                                                                                                                                             |
+| **任意 OpenAI 兼容服务器** | 填地址（+ Key）                                                   | Ollama（`qwen3-vl:2b-instruct`、`qwen3-vl:4b`、`qwen3-vl:8b`、`gemma3:4b` 等）、MonstarX Studio（`Qwen4 35B-A3B` 等）、LM Studio、vLLM、Azure OpenAI（填部署名）、各类中转 |
 
 ### 4) 本地离线（不联网也能用）
 
-| 能力 | 模型 | 说明 |
-| --- | --- | --- |
+| 能力          | 模型                                      | 说明                        |
+| ------------- | ----------------------------------------- | --------------------------- |
 | 看屏幕 + 对话 | **Qwen3-VL 2B**（内置，一次 1.9 GB 下载） | Mac / Windows，全程不出本机 |
-| 语音转文字 | **Whisper**（内置） | 默认路径，74 种语言 |
-| 旧版兼容 | MiniCPM-o 4.5 | 0.8.0 之前连过的仍可用 |
+| 语音转文字    | **Whisper**（内置）                       | 默认路径，74 种语言         |
+| 旧版兼容      | MiniCPM-o 4.5                             | 0.8.0 之前连过的仍可用      |
 
 ### 三种连接方式 / Three ways to connect
 
-- **API Key**：一个输入框，粘贴即识别厂商（OpenAI / Google / OpenRouter / Vercel / DeepSeek / TrustedRouter，或 19 家国产预设，或自定义服务器）。
-- **厂商订阅账号登录**：Kimi Code 会员、通义千问 Qwen 订阅 —— 与官方 CLI 同款的 OAuth 设备码流程，在浏览器里确认即可；Token 用 Electron `safeStorage` 加密保存并自动续期。
+- **API Key**：一个输入框，粘贴即识别厂商（OpenAI / Google / OpenRouter / Vercel / DeepSeek / TrustedRouter，或 20 家国产预设，或自定义服务器）。
+- **厂商订阅账号登录**：Kimi Code 会员、通义千问 Qwen 订阅走官方同名 OAuth 设备码；豆包订阅（Agent Plan）走官方 Ark CLI 的火山 SSO 浏览器授权（自动下载并校验官方 CLI 到应用数据目录，登录后读取 Agent Plan 专属 API Key，无需手填）。Token / Key 用 Electron `safeStorage` 加密保存并自动续期。
 - **ChatGPT 账号登录**：一键沿用你的 ChatGPT 套餐；另外支持本地模型（Ollama / LM Studio / vLLM / Azure OpenAI 等）。
 
 ### 本分支还优化了什么
 
-| | |
-| --- | --- |
-| **默认最低思考强度** | 「你的 AI」设置页新增**思考强度**（已关闭 / 低 / 高 / 最高，默认**低**），按厂商翻译为 `reasoning_effort` / `thinking` / `enable_thinking`。实测 `glm-5.3-flash` 单步 6–9 s → 1.7–2.2 s；本机「打开记事本输入一行」约 15 s → 7.6 s。 |
-| **模型选择器按视觉能力排序** | 订阅端点常把纯文本模型（如 `glm-4.5`）排在前面，本分支把能看图的排最前（`sightRank`），安装时的屏幕体检一次通过。 |
-| **实测脚本** | `npm run probe:cn`：对任意 OpenAI 兼容端点跑 对话 / 看图 / 桌面工具调用 三项测试并打印 PASS/FAIL 与耗时。 |
-| **自带 CI 打包** | `.github/workflows/cn-release.yml`：推 `cn-*` tag 或手动触发即产出 Windows 安装包 / ZIP 与 Linux AppImage / tar.gz。 |
+|                              |                                                                                                                                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **默认最低思考强度**         | 「你的 AI」设置页新增**思考强度**（已关闭 / 低 / 高 / 最高，默认**低**），按厂商翻译为 `reasoning_effort` / `thinking` / `enable_thinking`。实测 `glm-5.3-flash` 单步 6–9 s → 1.7–2.2 s；本机「打开记事本输入一行」约 15 s → 7.6 s。 |
+| **模型选择器按视觉能力排序** | 订阅端点常把纯文本模型（如 `glm-4.5`）排在前面，本分支把能看图的排最前（`sightRank`），安装时的屏幕体检一次通过。                                                                                                                    |
+| **实测脚本**                 | `npm run probe:cn`：对任意 OpenAI 兼容端点跑 对话 / 看图 / 桌面工具调用 三项测试并打印 PASS/FAIL 与耗时。                                                                                                                            |
+| **自带 CI 打包**             | `.github/workflows/cn-release.yml`：推 `cn-*` tag 或手动触发即产出 Windows 安装包 / ZIP 与 Linux AppImage / tar.gz。                                                                                                                 |
 
 <p align="center">
-  <img src="docs/screenshots/cn-vendors.png" width="400" alt="SkyVox setup: 19 Chinese provider presets">
+  <img src="docs/screenshots/cn-vendors.png" width="400" alt="SkyVox setup: 20 Chinese provider presets">
   <img src="docs/screenshots/cn-device-code.png" width="400" alt="SkyVox: sign in with a Kimi Code subscription using a device code">
 </p>
 <p align="center">
@@ -172,10 +173,10 @@ Every model family SkyVox can drive — **国产（Chinese）+ 国外（global�
 
 [SkyVox 1.0.0](https://github.com/saadkamal/opensky/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SHA256SUMS) · [Build from source](#build-from-source)
 
-| Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-mac-arm64.zip)       | Open the DMG and drag SkyVox to Applications.                                                                           |
-| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `SkyVox.exe`.                                                 |
+| Desktop               | Download                                                                                                                                                                                                                     | First launch                                                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| macOS · Apple Silicon | [**Mac installer (.dmg)**](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-mac-arm64.zip)       | Open the DMG and drag SkyVox to Applications.                                                                            |
+| Windows · x64         | [**Windows installer (.exe)**](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-win-x64.zip) | Run Setup. For the ZIP, extract the whole folder and open `SkyVox.exe`.                                                  |
 | Linux · x64           | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v1.0.0/SkyVox-1.0.0-linux-x64.tar.gz)        | Install the [desktop tools](docs/linux.md) and make the AppImage executable. For tar.gz, extract it and run `./opensky`. |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
@@ -210,12 +211,12 @@ Open SkyVox and follow setup. It tries your microphone, helps you choose an AI, 
   <img src="docs/screenshots/setup-ai.png" width="640" alt="Choose your AI: use ChatGPT, keep it on this Mac, use an API key or connect your own server">
 </p>
 
-| Choose | What it means |
-| --- | --- |
-| **Use ChatGPT** | Sign in with the account you have. Requests count toward your plan. Best for most people. |
-| **Keep it on this Mac** or **this PC** | Private and free after one 1.9 GB download. Nothing you say or show leaves your computer. On Mac and Windows. |
-| **Use an API key** | Paste a key from OpenAI, Google, OpenRouter, Vercel, DeepSeek or TrustedRouter. SkyVox recognizes whose it is. You pay that company. |
-| **Connect your own server** | Enter the address of Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API. |
+| Choose                                 | What it means                                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Use ChatGPT**                        | Sign in with the account you have. Requests count toward your plan. Best for most people.                                            |
+| **Keep it on this Mac** or **this PC** | Private and free after one 1.9 GB download. Nothing you say or show leaves your computer. On Mac and Windows.                        |
+| **Use an API key**                     | Paste a key from OpenAI, Google, OpenRouter, Vercel, DeepSeek or TrustedRouter. SkyVox recognizes whose it is. You pay that company. |
+| **Connect your own server**            | Enter the address of Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API.             |
 
 [More about each one](#choose-a-connection) · [Costs](#what-does-it-cost) · [Screenshots](#inside-skyvox) · [What each company receives](SECURITY.md#what-leaves-your-computer)
 
@@ -281,11 +282,11 @@ Try typing `Desplázate hacia abajo`, `مرر للأسفل`, `Sogeza chini` or `
 
 Both apps let you control your desktop by voice or text. With SkyVox, you choose the model and whether it processes your screen and audio locally or in the cloud.
 
-|                  | SkyVox                                                                                                               | OpenAI Skydive                                        |
+|                  | SkyVox                                                                                                                | OpenAI Skydive                                        |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Desktop          | [macOS, Windows and Linux downloads](#download)                                                                       | ChatGPT desktop app for macOS 26 or later             |
 | Access           | Free under the [MIT license](LICENSE). Built-in commands need no account. Hosted models can cost extra.               | Eligible ChatGPT Pro plans and Business Premium seats |
-| Voice and screen | [Speech on your computer](docs/local.md), screenshots on demand, or a live conversation with Gemini or OpenAI                      | Live screen video and microphone audio in voice mode  |
+| Voice and screen | [Speech on your computer](docs/local.md), screenshots on demand, or a live conversation with Gemini or OpenAI         | Live screen video and microphone audio in voice mode  |
 | Models           | [ChatGPT, Gemini, OpenAI Realtime, OpenRouter, TrustedRouter, local models and compatible APIs](#choose-a-connection) | OpenAI models in ChatGPT                              |
 
 Skydive availability varies by region. See [OpenAI’s access guide](https://learn.chatgpt.com/docs/features/skydive) and [launch announcement](https://openai.com/index/meet-skydive/) for the December 2026 details.
@@ -335,11 +336,11 @@ All 20 warm scrolls went the right way in **262–271 ms**. I used generated spe
 
 ### Which setup should I use?
 
-| I want to…                            | I’d start with                                                                                                                                       | What I measured                                                                                                      |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Get started with live screen sharing  | A [Google AI Studio key](https://aistudio.google.com/apikey) with **Live conversation** turned on. One connection handles voice and screen updates.                 | **1.31 s** to request a label after a color change.                                                                  |
-| Navigate quickly with my ChatGPT plan | **ChatGPT**, with **Turn speech into text on this computer** on. Select Terra if your account offers it.                                                                       | **266 ms** to see a scroll in the test window. A request that needs ChatGPT takes longer.                            |
-| Keep speech and images on my computer | **Keep it on this Mac** or **this PC**, which uses Qwen3-VL 2B. I timed the same model in [Ollama](docs/local.md#ollama). | **1.14 s** for the 2B model to point at a control from a screenshot. Built-in scroll commands skip the vision model. |
+| I want to…                            | I’d start with                                                                                                                                      | What I measured                                                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Get started with live screen sharing  | A [Google AI Studio key](https://aistudio.google.com/apikey) with **Live conversation** turned on. One connection handles voice and screen updates. | **1.31 s** to request a label after a color change.                                                                  |
+| Navigate quickly with my ChatGPT plan | **ChatGPT**, with **Turn speech into text on this computer** on. Select Terra if your account offers it.                                            | **266 ms** to see a scroll in the test window. A request that needs ChatGPT takes longer.                            |
+| Keep speech and images on my computer | **Keep it on this Mac** or **this PC**, which uses Qwen3-VL 2B. I timed the same model in [Ollama](docs/local.md#ollama).                           | **1.14 s** for the 2B model to point at a control from a screenshot. Built-in scroll commands skip the vision model. |
 
 Those are three different tasks. [How I timed each one](docs/latency.md)
 
@@ -384,17 +385,17 @@ For “scroll down” I took a shortcut. Whisper starts transcribing while SkyVo
 
 Choose an AI in setup, or change it later under **Settings → Your AI**. The one you have stays until the new one works. [Compare three setups](docs/fast-voice.md)
 
-| In setup | How it works | What you need |
-| --- | --- | --- |
-| Use ChatGPT | Speech becomes text on your computer by default, and exact navigation and screenshot commands stay there. Other requests send the text and a screenshot. If [speech to text is off](#who-hears-my-voice), ChatGPT gets your voice clip instead. | A ChatGPT account. SkyVox gets OpenAI’s sign-in program for you if you don’t have Codex or yours is too old. |
-| Keep it on this Mac or this PC | Qwen3-VL 2B and speech recognition both run on your computer. | A 1.9 GB download, once. Mac and Windows. |
-| API key · OpenAI | Sends text and a screenshot on demand, with storage turned off. Starts with `gpt-6.1-terra`. **Live conversation** uses `gpt-realtime-2.1`. | [OpenAI API key](https://platform.openai.com/api-keys). Billed separately from ChatGPT. |
-| API key · Google | Starts with Gemini 4 Live, which streams your voice and screen while you talk. Turn off **Live conversation** to send text and a screenshot on demand with `gemini-4-neon`. | [Google Gemini API key](https://aistudio.google.com/apikey) |
-| API key · OpenRouter | Sends text and a screenshot on demand. Starts with `openai/gpt-6.1-terra`. **Live conversation** uses `google/gemini-3.8-live`. | [OpenRouter key](https://openrouter.ai/settings/keys) |
-| API key · Vercel AI Gateway | Sends text and a screenshot on demand. Starts with `openai/gpt-6.1-terra`. | [AI Gateway key](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| API key · DeepSeek | Sends text and a screenshot on demand. Starts with `deepseek-flash`, with thinking off. | [DeepSeek API key](https://platform.deepseek.com/api_keys) |
-| API key · TrustedRouter | Sends text and a screenshot on demand. Starts with `anthropic/claude-haiku-5.5`. | [TrustedRouter key](https://trustedrouter.com/console/api-keys) |
-| Connect your own server | Sends text and screenshots to your address, and nowhere else. | An address, a model that can see pictures and use tools, and a key if your server needs one. [Ollama and MonstarX Studio](docs/local.md) work this way. |
+| In setup                       | How it works                                                                                                                                                                                                                                    | What you need                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use ChatGPT                    | Speech becomes text on your computer by default, and exact navigation and screenshot commands stay there. Other requests send the text and a screenshot. If [speech to text is off](#who-hears-my-voice), ChatGPT gets your voice clip instead. | A ChatGPT account. SkyVox gets OpenAI’s sign-in program for you if you don’t have Codex or yours is too old.                                            |
+| Keep it on this Mac or this PC | Qwen3-VL 2B and speech recognition both run on your computer.                                                                                                                                                                                   | A 1.9 GB download, once. Mac and Windows.                                                                                                               |
+| API key · OpenAI               | Sends text and a screenshot on demand, with storage turned off. Starts with `gpt-6.1-terra`. **Live conversation** uses `gpt-realtime-2.1`.                                                                                                     | [OpenAI API key](https://platform.openai.com/api-keys). Billed separately from ChatGPT.                                                                 |
+| API key · Google               | Starts with Gemini 4 Live, which streams your voice and screen while you talk. Turn off **Live conversation** to send text and a screenshot on demand with `gemini-4-neon`.                                                                     | [Google Gemini API key](https://aistudio.google.com/apikey)                                                                                             |
+| API key · OpenRouter           | Sends text and a screenshot on demand. Starts with `openai/gpt-6.1-terra`. **Live conversation** uses `google/gemini-3.8-live`.                                                                                                                 | [OpenRouter key](https://openrouter.ai/settings/keys)                                                                                                   |
+| API key · Vercel AI Gateway    | Sends text and a screenshot on demand. Starts with `openai/gpt-6.1-terra`.                                                                                                                                                                      | [AI Gateway key](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys)                                                                   |
+| API key · DeepSeek             | Sends text and a screenshot on demand. Starts with `deepseek-flash`, with thinking off.                                                                                                                                                         | [DeepSeek API key](https://platform.deepseek.com/api_keys)                                                                                              |
+| API key · TrustedRouter        | Sends text and a screenshot on demand. Starts with `anthropic/claude-haiku-5.5`.                                                                                                                                                                | [TrustedRouter key](https://trustedrouter.com/console/api-keys)                                                                                         |
+| Connect your own server        | Sends text and screenshots to your address, and nowhere else.                                                                                                                                                                                   | An address, a model that can see pictures and use tools, and a key if your server needs one. [Ollama and MonstarX Studio](docs/local.md) work this way. |
 
 <details>
 <summary>Signing in, changing models and tuning voice speed</summary>

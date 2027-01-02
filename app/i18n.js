@@ -781,6 +781,8 @@ const korean = {
   "Or paste an API key": "또는 API 키 붙여넣기",
   "Opening the sign-in page…": "로그인 페이지를 여는 중…",
   "Open the page and enter this code:": "페이지를 열고 이 코드를 입력하세요:",
+  "Finish signing in with your Doubao subscription in the browser, then come back here.":
+    "브라우저에서 Doubao 구독 계정으로 로그인한 뒤 여기로 돌아오세요.",
   "Open the sign-in page": "로그인 페이지 열기",
   "Signed in with your subscription.": "구독 계정으로 로그인했습니다.",
   "Sign-in was cancelled.": "로그인이 취소되었습니다.",
@@ -1856,6 +1858,8 @@ const simplifiedChinese = {
   "Or paste an API key": "或粘贴 API Key",
   "Opening the sign-in page…": "正在打开登录页面…",
   "Open the page and enter this code:": "打开页面并输入这个验证码：",
+  "Finish signing in with your Doubao subscription in the browser, then come back here.":
+    "在浏览器里用你的豆包订阅账号完成登录，然后回到这里。",
   "Open the sign-in page": "打开登录页面",
   "Signed in with your subscription.": "已用订阅账号登录。",
   "Sign-in was cancelled.": "登录已取消。",
@@ -2946,6 +2950,8 @@ const traditionalChinese = {
   "Or paste an API key": "或貼上 API 金鑰",
   "Opening the sign-in page…": "正在開啟登入頁面…",
   "Open the page and enter this code:": "開啟頁面並輸入這個驗證碼：",
+  "Finish signing in with your Doubao subscription in the browser, then come back here.":
+    "在瀏覽器裡用你的豆包訂閱帳號完成登入，然後回到這裡。",
   "Open the sign-in page": "開啟登入頁面",
   "Signed in with your subscription.": "已用訂閱帳號登入。",
   "Sign-in was cancelled.": "登入已取消。",
