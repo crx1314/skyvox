@@ -783,6 +783,13 @@ const korean = {
   "Open the page and enter this code:": "페이지를 열고 이 코드를 입력하세요:",
   "Finish signing in with your Doubao subscription in the browser, then come back here.":
     "브라우저에서 Doubao 구독 계정으로 로그인한 뒤 여기로 돌아오세요.",
+  "缺少 Ark CLI 的存放目录": "Ark CLI 저장 디렉터리가 없습니다",
+  "官方 Ark CLI 没有返回登录地址，请稍后重试。":
+    "공식 Ark CLI가 로그인 주소를 반환하지 않았습니다. 잠시 후 다시 시도하세요.",
+  "豆包登录成功，但 Ark CLI 没有返回可用的账号 Profile。":
+    "Doubao 로그인은 성공했지만 Ark CLI가 사용할 수 있는 계정 Profile을 반환하지 않았습니다.",
+  "没有找到豆包的 Agent Plan / Coding Plan 订阅 Profile，请确认该账号已订阅。":
+    "Doubao의 Agent Plan / Coding Plan 구독 Profile을 찾지 못했습니다. 이 계정에 구독이 있는지 확인하세요.",
   "Open the sign-in page": "로그인 페이지 열기",
   "Signed in with your subscription.": "구독 계정으로 로그인했습니다.",
   "Sign-in was cancelled.": "로그인이 취소되었습니다.",
@@ -1860,6 +1867,13 @@ const simplifiedChinese = {
   "Open the page and enter this code:": "打开页面并输入这个验证码：",
   "Finish signing in with your Doubao subscription in the browser, then come back here.":
     "在浏览器里用你的豆包订阅账号完成登录，然后回到这里。",
+  "缺少 Ark CLI 的存放目录": "缺少 Ark CLI 的存放目录",
+  "官方 Ark CLI 没有返回登录地址，请稍后重试。":
+    "官方 Ark CLI 没有返回登录地址，请稍后重试。",
+  "豆包登录成功，但 Ark CLI 没有返回可用的账号 Profile。":
+    "豆包登录成功，但 Ark CLI 没有返回可用的账号 Profile。",
+  "没有找到豆包的 Agent Plan / Coding Plan 订阅 Profile，请确认该账号已订阅。":
+    "没有找到豆包的 Agent Plan / Coding Plan 订阅 Profile，请确认该账号已订阅。",
   "Open the sign-in page": "打开登录页面",
   "Signed in with your subscription.": "已用订阅账号登录。",
   "Sign-in was cancelled.": "登录已取消。",
@@ -2952,6 +2966,13 @@ const traditionalChinese = {
   "Open the page and enter this code:": "開啟頁面並輸入這個驗證碼：",
   "Finish signing in with your Doubao subscription in the browser, then come back here.":
     "在瀏覽器裡用你的豆包訂閱帳號完成登入，然後回到這裡。",
+  "缺少 Ark CLI 的存放目录": "缺少 Ark CLI 的存放目錄",
+  "官方 Ark CLI 没有返回登录地址，请稍后重试。":
+    "官方 Ark CLI 沒有返回登入地址，請稍後重試。",
+  "豆包登录成功，但 Ark CLI 没有返回可用的账号 Profile。":
+    "豆包登入成功，但 Ark CLI 沒有返回可用的帳號 Profile。",
+  "没有找到豆包的 Agent Plan / Coding Plan 订阅 Profile，请确认该账号已订阅。":
+    "沒有找到豆包的 Agent Plan / Coding Plan 訂閱 Profile，請確認該帳號已訂閱。",
   "Open the sign-in page": "開啟登入頁面",
   "Signed in with your subscription.": "已用訂閱帳號登入。",
   "Sign-in was cancelled.": "登入已取消。",
